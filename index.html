@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zoom Video · Sound Booster</title>
+<meta name="description" content="Zoom Video fills the screen and removes black bars on supported sites. Sound Booster boosts quiet tab audio in one click.">
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/5hq6igRBdmevYcxezL8DT-mowtz4_CLkoxlVen8FNSo5Ir4AxGMFRIxoE1bU2psnDqxNTyhFOa5aSNqgByUk0ixJPA=s120">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --sky:#0ab7ff; --blue:#1f96ff; --blue-d:#1670dc;
+  --grad:linear-gradient(90deg,#00a9ff,#00baff); --cy:#00baff; --ink:#0f2740; --muted:#4a6178; --gold:#ffb81f;
+  --font:"Outfit",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+html,body{margin:0;min-height:100%}
+body{font-family:var(--font);-webkit-font-smoothing:antialiased;background:#f4f6f9;overflow-x:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sky);outline-offset:4px}
+.page{min-height:100vh;display:grid;grid-template-columns:.9fr 1.1fr}
+
+/* Left: note */
+.note{display:flex;flex-direction:column;justify-content:center;color:var(--ink);padding:64px clamp(28px,5vw,84px);background:#fbfdff}
+.note-in{width:100%;max-width:500px;container-type:inline-size}
+.brand{display:flex;align-items:center;gap:16px;font-weight:700;font-size:28px;letter-spacing:-.02em;margin-bottom:44px}
+.brand img{width:56px;height:56px;flex:none;border-radius:12px}
+h1{margin:0 0 26px;font-size:clamp(30px,10cqi,58px);line-height:1.06;letter-spacing:-.035em;font-weight:800}
+h1 span{display:block;white-space:nowrap}
+.lead{margin:0 0 14px;max-width:450px;font-size:21px;line-height:1.45;font-weight:500}
+.soft{margin:0;max-width:450px;font-size:17px;line-height:1.55;color:var(--muted)}
+.rate{margin-top:40px;max-width:450px}
+.rate .st{display:flex;gap:4px;margin-bottom:12px}
+.rate .st svg{width:26px;height:26px;fill:var(--gold)}
+.rate p{margin:0 0 16px;font-size:16px;line-height:1.45;color:var(--muted)}
+.rate p b{color:var(--ink);font-weight:600}
+.rate a{display:inline-block;font-weight:600;font-size:16px;color:var(--blue-d);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:rgba(22,112,220,.35);transition:text-decoration-color .15s ease}
+.rate a:hover{text-decoration-color:var(--blue-d)}
+
+/* Right: promo */
+.promo{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;text-decoration:none;color:var(--ink);
+  padding:64px clamp(28px,5vw,84px);
+  background:linear-gradient(160deg,#ffffff 0%,#f3f5f8 55%,#e6ebf1 100%)}
+.promo h2{margin:0 0 22px;max-width:520px;font-size:clamp(28px,2.9vw,42px);line-height:1.1;letter-spacing:-.03em;font-weight:800;text-wrap:balance}
+.perks{list-style:none;margin:0 0 36px;padding:0;display:flex;flex-wrap:wrap;gap:10px 22px}
+.perks li{display:flex;align-items:center;gap:10px;font-size:17px;font-weight:600;line-height:1.3}
+.hl{font-weight:800;background:linear-gradient(transparent 60%,rgba(0,186,255,.3) 60%);padding:0 3px;margin:0 -3px}
+.perks svg{width:20px;height:20px;flex:none;padding:4px;border-radius:50%;background:var(--grad);stroke:#fff;fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+
+/* Scene: converter panel */
+.scene{position:relative;max-width:540px;margin:0 0 48px}
+.panel{background:#fff;border-radius:24px;padding:24px 26px 26px;box-shadow:0 30px 64px rgba(25,45,75,.14);transition:transform .25s ease}
+.promo:hover .panel{transform:translateY(-4px)}
+.head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.who{display:flex;align-items:center;gap:12px}
+.who img{width:40px;height:40px;flex:none;border-radius:11px}
+.who b{display:block;font-weight:700;font-size:17px;line-height:1.2}
+.who span{display:block;font-size:13px;color:#6b7a8a;margin-top:1px}
+.pill{background:var(--ink);color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:10px;opacity:0;animation:show .3s 2.6s forwards}
+.swap{display:grid}.swap>*{grid-area:1/1}
+.a{animation:hide .01s 2.6s forwards}
+.b{opacity:0;animation:show .3s 2.6s forwards}
+@keyframes hide{to{opacity:0}}
+@keyframes show{to{opacity:1}}
+
+.file{margin:22px 0 18px;padding:16px;border-radius:18px;background:#f4f9ff}
+.frow{display:flex;align-items:center;gap:14px}
+.ext{width:52px;height:52px;border-radius:14px;background:var(--grad);color:#fff;font-weight:800;font-size:13px;display:grid;place-items:center;flex:none}
+.ext.to{background:#0f2740}
+.fname{flex:1;min-width:0;font-weight:700;font-size:16px}
+.fmeta{font-size:13px;color:#6b7a8a;margin-top:2px}
+.track{height:10px;border-radius:10px;background:#e3ecf6;overflow:hidden;margin-top:14px}
+.track i{display:block;height:100%;width:0;border-radius:10px;background:var(--grad);animation:grow 1.8s .6s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes grow{to{width:100%}}
+
+.fmts{display:flex;flex-wrap:wrap;gap:8px}
+.fmt{font-size:14px;font-weight:600;padding:8px 14px;border-radius:999px;background:#f4f9ff;color:var(--ink)}
+.fmt.on{background:var(--grad);color:#fff;font-weight:700}
+
+.cta{align-self:flex-start;display:flex;flex-direction:column;align-items:center}
+.btn{background:var(--grad);color:#fff;font-weight:700;font-size:18px;padding:16px 34px;border-radius:999px;box-shadow:0 12px 28px rgba(0,169,255,.4);transition:filter .15s ease}
+.promo:hover .btn{filter:brightness(1.08)}
+.fine{margin:10px 0 0;font-size:12.5px;line-height:1.3;color:#5d6b7a;text-align:center;white-space:nowrap}
+
+@media (max-width:900px){
+  .page{grid-template-columns:1fr}
+  .note{padding:56px 24px 48px}
+  .brand{margin-bottom:30px}
+  .rate{margin-top:32px}
+  .promo{padding:48px 24px 64px}
+  .panel{padding:18px 18px 20px}
+  .fmt{font-size:13px;padding:7px 12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important}
+  .track i{width:100%}.pill,.b{opacity:1}.a{opacity:0}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <main class="note">
+    <div class="note-in">
+      <div class="brand">
+        <img src="https://lh3.googleusercontent.com/5hq6igRBdmevYcxezL8DT-mowtz4_CLkoxlVen8FNSo5Ir4AxGMFRIxoE1bU2psnDqxNTyhFOa5aSNqgByUk0ixJPA=s120" alt="" width="56" height="56">
+        <span>Zoom Video</span>
+      </div>
+      <h1><span>Zoom Video</span><span>just got an update.</span></h1>
+      <p class="lead">Aspect ratio adjustment is more accurate now, with smoother scaling.</p>
+      <p class="soft">This tab opened because the extension was updated. Nothing to worry about, we just wanted to let you know and hear your feedback.</p>
+      <div class="rate">
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="s" viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6L2.5 9.4l6.6-.8z"/></symbol></svg>
+        <span class="st" aria-hidden="true"><svg><use href="#s"/></svg><svg><use href="#s"/></svg><svg><use href="#s"/></svg><svg><use href="#s"/></svg><svg><use href="#s"/></svg></span>
+        <p><b>Enjoying Zoom Video?</b> Rate us so others can find it too.</p>
+        <a id="rate-link" href="https://chromewebstore.google.com/detail/zoom-video-ultrawide-fill/ochhcgamjcnhpaekcckimgofnedofplf/reviews" target="_blank" rel="noopener" data-chrome="https://chromewebstore.google.com/detail/zoom-video-ultrawide-fill/ochhcgamjcnhpaekcckimgofnedofplf/reviews" data-edge="https://microsoftedge.microsoft.com/addons/detail/zoom-video-ultrawide-vi/bmaccjleehjnciopnimflklglhkmmbbc/reviews">Rate it in the Chrome Web Store</a>
+<script>
+(function(){var a=document.getElementById('rate-link');if(!a)return;var edge=/Edg\//.test(navigator.userAgent);a.href=edge?a.dataset.edge:a.dataset.chrome;a.textContent=edge?'Rate it in the Edge Add-ons Store':'Rate it in the Chrome Web Store';})();
+</script>
+      </div>
+    </div>
+  </main>
+
+  <a class="promo" href="https://sound-ultimate.com/video-converter/" target="_blank" rel="noopener">
+    <h2>Video won&rsquo;t play? Convert it in seconds.</h2>
+    <ul class="perks">
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Runs in your browser</li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span class="hl">MP4, MOV, WebM and more</span></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>No account, no watermark</li>
+    </ul>
+
+    <div class="scene" aria-hidden="true">
+      <div class="panel">
+        <div class="head">
+          <div class="who">
+            <img src="https://sound-ultimate.com/apple-touch-icon.png" alt="" width="40" height="40">
+            <div><b>Video Converter</b><span>Free, in your browser</span></div>
+          </div>
+          <span class="pill">Done</span>
+        </div>
+
+        <div class="file">
+          <div class="frow">
+            <span class="swap"><span class="ext a">MOV</span><span class="ext b to">MP4</span></span>
+            <div class="fname"><span class="swap"><span class="a">trip-to-lisbon.mov</span><span class="b">trip-to-lisbon.mp4</span></span>
+              <div class="fmeta"><span class="swap"><span class="a">Converting&hellip;</span><span class="b">Ready to save</span></span></div>
+            </div>
+          </div>
+          <div class="track"><i></i></div>
+        </div>
+
+        <div class="fmts">
+          <span class="fmt on">MP4</span><span class="fmt">WebM</span><span class="fmt">MOV</span><span class="fmt">MKV</span><span class="fmt">+ more</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta"><span class="btn">Open Video Converter</span><span class="fine">Free, and it opens in a new tab.</span></div>
+  </a>
+</div>
+</body>
+</html>
